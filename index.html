@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Terceiros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        label .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 14px;
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            color: #667eea;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .file-input-label:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .file-name {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #28a745;
+            display: none;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .privacy {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        @media (max-width: 500px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📋 Cadastro de Terceiros</h1>
+    <p class="subtitle">Preencha todos os campos abaixo com atenção</p>
+
+    <form action="https://formspree.io/f/xzdyjrew" method="POST" enctype="multipart/form-data">
+
+        <!-- Nome -->
+        <div class="form-group">
+            <label>Nome Completo <span class="required">*</span></label>
+            <input type="text" name="nome_completo" placeholder="Digite seu nome completo" required>
+        </div>
+
+        <!-- Data de Nascimento -->
+        <div class="form-group">
+            <label>Data de Nascimento <span class="required">*</span></label>
+            <input type="date" name="data_nascimento" required>
+        </div>
+
+        <!-- Cidade -->
+        <div class="form-group">
+            <label>Cidade <span class="required">*</span></label>
+            <input type="text" name="cidade" placeholder="Ex: São Paulo - SP" required>
+        </div>
+
+        <!-- CPF e RG -->
+        <div class="row">
+            <div class="form-group">
+                <label>CPF <span class="required">*</span></label>
+                <input type="text" name="cpf" placeholder="000.000.000-00" maxlength="14" required>
+            </div>
+            <div class="form-group">
+                <label>RG <span class="required">*</span></label>
+                <input type="text" name="rg" placeholder="00.000.000-0" required>
+            </div>
+        </div>
+
+        <!-- Gmail -->
+        <div class="form-group">
+            <label>E-mail (Gmail) <span class="required">*</span></label>
+            <input type="email" name="email" placeholder="seuemail@gmail.com" required>
+        </div>
+
+        <!-- Celular -->
+        <div class="form-group">
+            <label>Número de Celular <span class="required">*</span></label>
+            <input type="tel" name="celular" placeholder="(00) 00000-0000" maxlength="15" required>
+        </div>
+
+        <!-- Dados Bancários -->
+        <div class="form-group">
+            <label style="color: #667eea; font-size: 16px; margin-top: 10px;">🏦 Dados Bancários</label>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Banco <span class="required">*</span></label>
+                <input type="text" name="banco" placeholder="Ex: Nubank, Itaú..." required>
+            </div>
+            <div class="form-group">
+                <label>Agência <span class="required">*</span></label>
+                <input type="text" name="agencia" placeholder="0000" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Conta <span class="required">*</span></label>
+                <input type="text" name="conta" placeholder="000000-0" required>
+            </div>
+            <div class="form-group">
+                <label>Tipo de Conta <span class="required">*</span></label>
+                <select name="tipo_conta" required>
+                    <option value="">Selecione</option>
+                    <option value="corrente">Corrente</option>
+                    <option value="poupanca">Poupança</option>
+                    <option value="salario">Salário</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Cartão PIS -->
+        <div class="form-group">
+            <label>Número do Cartão PIS/PASEP</label>
+            <input type="text" name="cartao_pis" placeholder="000.00000.00-0" maxlength="14">
+        </div>
+
+        <!-- Upload de Fotos -->
+        <div class="form-group">
+            <label style="color: #667eea; font-size: 16px; margin-top: 10px;">📸 Fotos dos Documentos</label>
+        </div>
+
+        <div class="form-group">
+            <label>Foto do RG - Frente <span class="required">*</span></label>
+            <div class="file-input-wrapper">
+                <input type="file" name="rg_frente" id="rg_frente" accept="image/*" required onchange="showFileName(this, 'rg_frente_name')">
+                <label for="rg_frente" class="file-input-label">📷 Clique para tirar/enviar foto</label>
+            </div>
+            <div class="file-name" id="rg_frente_name"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Foto do RG - Verso <span class="required">*</span></label>
+            <div class="file-input-wrapper">
+                <input type="file" name="rg_verso" id="rg_verso" accept="image/*" required onchange="showFileName(this, 'rg_verso_name')">
+                <label for="rg_verso" class="file-input-label">📷 Clique para tirar/enviar foto</label>
+            </div>
+            <div class="file-name" id="rg_verso_name"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Foto da Pessoa (selfie) <span class="required">*</span></label>
+            <div class="file-input-wrapper">
+                <input type="file" name="foto_pessoa" id="foto_pessoa" accept="image/*" required onchange="showFileName(this, 'foto_pessoa_name')">
+                <label for="foto_pessoa" class="file-input-label">📷 Clique para tirar/enviar foto</label>
+            </div>
+            <div class="file-name" id="foto_pessoa_name"></div>
+        </div>
+
+        <button type="submit">✅ Enviar Cadastro</button>
+
+        <p class="privacy">
+            🔒 Seus dados estão protegidos e serão usados apenas para fins de contratação.
+        </p>
+
+    </form>
+</div>
+
+<script>
+    function showFileName(input, displayId) {
+        const display = document.getElementById(displayId);
+        if (input.files && input.files[0]) {
+            display.textContent = "✓ " + input.files[0].name;
+            display.style.display = "block";
+        }
+    }
+
+    document.querySelector('input[name="cpf"]').addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length <= 11) {
+            value = value.replace(/(\d{3})(\d)/, '$1.$2');
+            value = value.replace(/(\d{3})(\d)/, '$1.$2');
+            value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+        }
+        e.target.value = value;
+    });
+
+    document.querySelector('input[name="celular"]').addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length <= 11) {
+            value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+            value = value.replace(/(\d{5})(\d{4})$/, '$1-$2');
+        }
+        e.target.value = value;
+    });
+</script>
+
+</body>
+</html>
